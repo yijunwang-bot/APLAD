@@ -5,13 +5,19 @@ from pathlib import Path
 from .config import load_experiment, read_json
 from .datasets.nuscenes import load_manifest
 from .initialization import initialize_round
+from .rounds import advance_round
 from .runner import make_plan, save_plan
 
 
 def _single_round(args):
     manifest = load_manifest(args.manifest)
     strategy = read_json(args.strategy)
-    updated = initialize_round(manifest, strategy, args.budget, args.seed)
+    if args.command == "initialize":
+        updated = initialize_round(manifest, strategy, args.budget, args.seed)
+    else:
+        artifacts = read_json(args.predictions) if args.predictions else None
+        updated = advance_round(manifest, read_json(args.previous), strategy, args.budget,
+                                artifacts=artifacts, seed=args.seed)
     output = Path(args.output)
     data = json.dumps(updated, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -30,15 +36,19 @@ def main():
         plan_parser.add_argument("--config", required=True)
         plan_parser.add_argument("--manifest", required=True)
         plan_parser.add_argument("--output", required=(name == "plan"), help="New plan directory")
-    stage_parser = commands.add_parser("initialize", help="Select the first labeled scenes")
+    stage_parser = argparse.ArgumentParser(add_help=False)
     stage_parser.add_argument("--manifest", required=True)
     stage_parser.add_argument("--strategy", required=True, help="Stage strategy JSON")
     stage_parser.add_argument("--budget", type=int, required=True, help="Number of scenes to add")
     stage_parser.add_argument("--seed", type=int, default=0, help="Base seed for random selection")
     stage_parser.add_argument("--output", required=True, help="New selection JSON file")
+    commands.add_parser("initialize", parents=[stage_parser], help="Select the first labeled scenes")
+    update_parser = commands.add_parser("advance", parents=[stage_parser], help="Select one additional round")
+    update_parser.add_argument("--previous", required=True, help="Previous round selection.json")
+    update_parser.add_argument("--predictions", help="Predictions for this round's remaining pool")
     args = parser.parse_args()
     try:
-        if args.command == "initialize":
+        if args.command in ("initialize", "advance"):
             _single_round(args)
             return
         config = load_experiment(args.config)

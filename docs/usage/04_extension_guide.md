@@ -4,6 +4,8 @@
 
 ## 1. 增加选样方法
 
+要单独替换冷启动或逐轮更新，先读[两阶段组合指南](05_combine_selection_stages.md)。以下接口仍用于原有随机实验计划。
+
 目前接口位于 `src/aplad/strategies/base.py`：
 
 ```python

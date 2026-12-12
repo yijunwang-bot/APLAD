@@ -9,7 +9,7 @@
 | 外部模型源码 | external/vad、external/transfuser | Git 子模块固定提交；上游保持原样 |
 | 模型适配 | src/aplad/models | 接口、环境和数据要求；训练等执行接口未接通 |
 | 数据契约 | src/aplad/datasets | nuScenes 场景清单、划分与可选池 |
-| 获取数据的方法 | src/aplad/strategies | 确定性随机采样；后续扩展模型打分方法 |
+| 获取数据的方法 | src/aplad/strategies | 随机采样、Ego-Diversity 冷启动、按 DE/SC/AU 场景分数逐轮更新 |
 | 实验编排 | src/aplad/runner.py | 各轮数据计划与记录；不执行模型 |
 | 配置组合 | configs | model × dataset × strategy × machine + 实验轮数和预算 |
 | 运行产物 | wyj/APLAD/runtime | 配置快照、数据清单、源版本、各轮选样结果 |

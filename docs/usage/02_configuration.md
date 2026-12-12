@@ -40,7 +40,7 @@ configs/experiments/vad_nuscenes_random_demo.json
 | name | 本次实验名称 | 用来辨认配置，不自动作为结果路径 |
 | model | 模型组件文件 | 当前计划逻辑只接受 vad |
 | dataset | 数据组件文件 | 当前只接受 nuscenes、scene 选样单位 |
-| strategy | 选样方法组件文件 | 当前只接受 random |
+| strategy | 选样方法组件文件 | 实验计划支持 random 和只生成第 0 轮的 activead_ego_diversity |
 | machine | 机器路径配置 | 记录 Python、代码、数据和运行目录，不自动执行 |
 | seed | 随机种子，即控制随机过程的整数 | 同样的候选池与种子可得到相同选择 |
 | initial_budget | 初始选择多少个场景 | 正整数 |
@@ -68,7 +68,7 @@ configs/experiments/vad_nuscenes_random_demo.json
 | --- | --- |
 | configs/models | 模型名、上游提交、原生配置、权重和接入状态 |
 | configs/datasets | 数据集名称、版本、选样单位、原生标注位置 |
-| configs/strategies | 方法名和方法参数；当前是随机采样 |
+| configs/strategies | 随机采样、ActiveAD 冷启动和逐轮更新的策略文件 |
 | configs/machines | 解释器、上游仓库、数据根目录、运行目录等机器路径 |
 
 VAD 的 native_config 指向官方子模块中的 `projects/configs/VAD/VAD_tiny_e2e.py`；source_lock 指向项目根目录下的 `integrations/sources.json`。这些是元数据约定，当前 CLI 不会据此启动官方模型。
@@ -124,4 +124,4 @@ manifest 是“数据目录的索引清单”，不是图片、点云或 VAD 原
 4. 根据训练场景数量设置预算；输出路径放在 wyj/APLAD/runtime 下。
 5. 先执行 validate，再执行 plan。
 
-当前 CLI 不会根据 data_root 自动扫描 nuScenes，也不会根据 native_infos 自动筛选 PKL。真实 manifest 导出与 VAD 原生子集转换是下一阶段工作，详见 [nuScenes 说明](../datasets/nuscenes.md)。
+真实 nuScenes 场景清单现在可用专门的导出工具生成。ActiveAD 冷启动的单轮实验配置省略 seed 和 training，后续轮次独立运行。分阶段实验的命令见[组合指南](05_combine_selection_stages.md)。从场景清单生成 VAD 原生训练子集仍待接入，详见 [nuScenes 说明](../datasets/nuscenes.md)。

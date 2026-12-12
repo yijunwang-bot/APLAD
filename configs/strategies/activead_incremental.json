@@ -1,0 +1,8 @@
+{
+  "name": "activead_incremental",
+  "requires_model_artifacts": true,
+  "alpha": 1.0,
+  "beta": 1.0,
+  "confidence_threshold": 0.5,
+  "distance_threshold_m": 3.0
+}

@@ -1,6 +1,6 @@
 # APLAD 文档导航
 
-APLAD 是端到端驾驶主动学习实验框架。当前可以校验配置、按 nuScenes 场景随机选样并生成多轮实验计划。VAD 和 TransFuser 官方源码已经固定版本并部署，模型训练、推理、评测及真实数据子集导出尚未接通。
+APLAD 是端到端驾驶主动学习实验框架。可以按 nuScenes 场景做随机选样、在真实训练集运行 ActiveAD 冷启动，以及从一轮预测计算增量选样排名。VAD 和 TransFuser 官方源码已固定版本。当前的模型训练、原生预测导出与评测仍待接入。
 
 ## 建议阅读顺序
 
@@ -14,6 +14,9 @@ APLAD 是端到端驾驶主动学习实验框架。当前可以校验配置、�
 | 使用指南 | [配置说明](usage/02_configuration.md) | 组件配置、预算、随机种子、数据清单 |
 | 使用指南 | [结果与常见问题](usage/03_results_and_errors.md) | 输出解释、错误处理、当前功能边界 |
 | 使用指南 | [开发扩展](usage/04_extension_guide.md) | 如何增加模型、数据集与选样方法 |
+| 使用指南 | [组合冷启动和逐轮更新](usage/05_combine_selection_stages.md) | 跑通两种交叉组合，替换自己的方法 |
+| 主动学习方法 | [ActiveAD 冷启动](methods/activead/initial.md) | 场景清单、分组、取样及论文表 4 的实测对照 |
+| 主动学习方法 | [ActiveAD 逐轮更新](methods/activead/incremental.md) | 三项分数、预测输入、验证边界 |
 | 架构 | [架构约定](architecture/overview.md) | 模块分工、数据交接、环境隔离 |
 | 数据集 | [nuScenes 数据说明](datasets/nuscenes.md) | 服务器数据位置、已做检查、接入前剩余工作 |
 | 模型接入 | [VAD](integrations/vad.md) | 固定版本、原生配置与接入边界 |
@@ -22,6 +25,7 @@ APLAD 是端到端驾驶主动学习实验框架。当前可以校验配置、�
 | 开发记录 | [TransFuser 接入](records/2026-12-12_transfuser_source.md) | 源码接入与首次服务器部署 |
 | 开发记录 | [VAD 接入](records/2026-12-12_vad_source.md) | 固定源码、服务器核验与 GitHub 更新 |
 | 开发记录 | [文档整理](records/2026-12-12_documentation.md) | 本次分类与使用指南核对 |
+| 开发记录 | [ActiveAD 两阶段](records/2026-12-12_activead_stages.md) | 数据基线、实测结果、运行产物位置 |
 
 ## 文档目录规则
 
@@ -31,6 +35,7 @@ docs/
 ├─ usage/                     面向使用者的操作指南
 ├─ architecture/              架构设计与接口约定
 ├─ datasets/                  数据说明与检查结论
+├─ methods/                   按主动学习方法和阶段组织
 ├─ integrations/              各模型的接入说明
 └─ records/                   按日期保存的开发与验证记录
 ```
