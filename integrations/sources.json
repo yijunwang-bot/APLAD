@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "transfuser": {
+    "repository": "https://github.com/autonomousvision/transfuser",
+    "branch": "2022",
+    "commit": "21bdb7eaf3aa9fa95219329883d520b3d48e4892",
+    "archive_url": "https://codeload.github.com/autonomousvision/transfuser/tar.gz/21bdb7eaf3aa9fa95219329883d520b3d48e4892",
+    "local_directory": "external/transfuser",
+    "server_directory": "/mnt/sdc/wyj/APLAD/external/transfuser",
+    "status": "source_only",
+    "acquisition": "git_sparse_checkout",
+    "source_exclusions": ["figures/", "results/"],
+    "server_exclusions": ["*.md", ".git", "__pycache__"]
+  }
+}

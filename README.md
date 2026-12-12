@@ -2,6 +2,8 @@
 
 端到端驾驶主动学习实验框架。第一版围绕 **VAD v1 + nuScenes + 场景级随机采样**，仅实现配置校验与实验计划生成，不包含模型训练、推理、评测或依赖安装。
 
+TransFuser 官方 `2022` 分支已做源码级接入，源码放在被 Git 忽略的 `external/transfuser`，版本固定于 `integrations/sources.json`；提供独立模型配置与适配接口。它需要 CARLA 路线数据，尚未开放实验执行，详见 `integrations/TransFuser.md`。
+
 ## 第一版可以做什么
 
 - 用 Python 标准库组合模型、数据集、策略、机器和实验 JSON 配置，无需安装第三方包。

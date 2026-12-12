@@ -1,0 +1,9 @@
+{
+  "name": "sgmw-a100-planning-only",
+  "vad_python": null,
+  "vad_repo": null,
+  "transfuser_python": null,
+  "transfuser_repo": "/mnt/sdc/wyj/APLAD/external/transfuser",
+  "data_root": "/mnt/sdc/datasets/nuscenes",
+  "runtime_root": "/mnt/sdc/wyj/APLAD/runtime"
+}

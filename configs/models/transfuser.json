@@ -1,0 +1,9 @@
+{
+  "name": "transfuser",
+  "variant": "2022-PAMI",
+  "source_lock": "integrations/sources.json",
+  "dataset_family": "carla",
+  "native_config": "team_code_transfuser/config.py",
+  "pretrained_checkpoint": null,
+  "integration_status": "source_only"
+}
