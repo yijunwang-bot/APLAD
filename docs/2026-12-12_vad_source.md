@@ -24,3 +24,9 @@
 - 本地与服务器执行标准库单元测试和 demo validate，不安装或执行官方模型。最终结果与上传清单保存在本地 runtime/validation/20261212_vad_source 下；以实际 JSON 记录为准。
 - 本次 GitHub 推送已获用户明确授权，保留原历史并包含前次未推送的 TransFuser 接入提交；不强制推送。
 - 未安装依赖、未创建 Conda、未准备权重、未编译、未转换数据、未训练或推理；未修复既有数据链接。
+
+## 补充架构参考
+
+- 按用户补充指示只读查看本地 Evo-Sim 的目录、子模块、角色与配置组织。
+- 新增 docs/architecture.md，明确 APLAD 的模型/数据/选样/运行产物分工以及未来标注交付边界；不复制 Evo-Sim 业务代码或引入依赖。
+- 明确 Evo-Sim 的 NAVSIM TransFuser 路径与本次官方 CARLA 2022 版本不同，本次保持既定版本。

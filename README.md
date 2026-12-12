@@ -12,6 +12,8 @@ git clone --recurse-submodules https://github.com/yijunwang-bot/APLAD.git
 
 已有克隆补齐源码：`git submodule update --init --recursive`。普通 clone 不自动下载子模块。external 下未注册的内容继续被忽略；服务器使用不含 `.git` 和 Markdown 的文件部署，不执行上述 Git 命令。
 
+组织原则和后续扩展边界见 [架构约定](docs/architecture.md)：参考 Evo-Sim 的组件分工，保持外部源码、模型适配、数据契约、选样策略和运行产物分离。当前 TransFuser 为 CARLA 官方版，不等同于 NAVSIM 的同名模型适配。
+
 ## 第一版可以做什么
 
 - 用 Python 标准库组合模型、数据集、策略、机器和实验 JSON 配置，无需安装第三方包。
