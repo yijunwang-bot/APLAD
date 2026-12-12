@@ -1,4 +1,4 @@
-"""Generate immutable random-baseline plans, never launch model processes."""
+"""Generate scene-selection plans without launching model processes."""
 import hashlib
 import json
 import platform
@@ -8,6 +8,7 @@ from pathlib import Path
 from . import __version__
 from .models import MODELS
 from .strategies import STRATEGIES
+from .initialization import initialize_round
 from .datasets.nuscenes import training_pool
 
 
@@ -23,6 +24,10 @@ def make_plan(config, manifest):
     needed = al["initial_budget"] + al["acquisition_rounds"] * al["budget_per_round"]
     if needed > len(pool):
         raise ValueError("Total scene budget exceeds eligible training pool")
+    if config["strategy"]["name"] == "activead_ego_diversity":
+        if al["acquisition_rounds"] or al["budget_per_round"]:
+            raise ValueError("ActiveAD Ego-Diversity supports only initial selection (round 0)")
+        return [initialize_round(manifest, config["strategy"], al["initial_budget"])]
     strategy = STRATEGIES[config["strategy"]["name"]]()
     labeled, rounds = [], []
     for index in range(al["acquisition_rounds"] + 1):

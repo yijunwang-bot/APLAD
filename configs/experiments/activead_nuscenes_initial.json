@@ -1,0 +1,12 @@
+{
+  "name": "activead_nuscenes_initial",
+  "model": "../models/vad.json",
+  "dataset": "../datasets/nuscenes_trainval.json",
+  "strategy": "../strategies/activead_ego_diversity.json",
+  "machine": "../machines/local.json",
+  "active_learning": {
+    "initial_budget": 70,
+    "budget_per_round": 0,
+    "acquisition_rounds": 0
+  }
+}

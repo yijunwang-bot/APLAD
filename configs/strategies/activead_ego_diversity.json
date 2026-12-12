@@ -1,0 +1,5 @@
+{
+  "name": "activead_ego_diversity",
+  "gamma": 0.5,
+  "command_threshold": 4
+}
