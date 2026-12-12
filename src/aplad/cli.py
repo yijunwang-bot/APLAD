@@ -12,10 +12,10 @@ from .runner import make_plan, save_plan
 def _single_round(args):
     manifest = load_manifest(args.manifest)
     strategy = read_json(args.strategy)
+    artifacts = read_json(args.artifacts) if args.artifacts else None
     if args.command == "initialize":
-        updated = initialize_round(manifest, strategy, args.budget, args.seed)
+        updated = initialize_round(manifest, strategy, args.budget, args.seed, artifacts)
     else:
-        artifacts = read_json(args.predictions) if args.predictions else None
         updated = advance_round(manifest, read_json(args.previous), strategy, args.budget,
                                 artifacts=artifacts, seed=args.seed)
     output = Path(args.output)
@@ -42,10 +42,12 @@ def main():
     stage_parser.add_argument("--budget", type=int, required=True, help="Number of scenes to add")
     stage_parser.add_argument("--seed", type=int, default=0, help="Base seed for random selection")
     stage_parser.add_argument("--output", required=True, help="New selection JSON file")
-    commands.add_parser("initialize", parents=[stage_parser], help="Select the first labeled scenes")
+    initial_parser = commands.add_parser("initialize", parents=[stage_parser], help="Select the first labeled scenes")
+    initial_parser.add_argument("--artifacts", help="Input JSON for the cold-start strategy")
     update_parser = commands.add_parser("advance", parents=[stage_parser], help="Select one additional round")
     update_parser.add_argument("--previous", required=True, help="Previous round selection.json")
-    update_parser.add_argument("--predictions", help="Predictions for this round's remaining pool")
+    update_parser.add_argument("--artifacts", "--predictions", dest="artifacts",
+                               help="Input JSON for this update strategy and round")
     args = parser.parse_args()
     try:
         if args.command in ("initialize", "advance"):

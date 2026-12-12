@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_version": "synthetic-demo",
+  "source_type": "synthetic",
+  "upstream_commit": "0687b0090147e26eed36b29c87d3e0028156db47",
+  "seed": 42,
+  "feature_id": "synthetic-rows-i-plus-one-and-one",
+  "feature_sha256": "efbf4d93d29f0e7d68021ddfc38886e52a9d2bc22cf50a3c7c26be2f28822beb",
+  "budget": 2,
+  "row_scene_tokens": [
+    "demo-train-01", "demo-train-02", "demo-train-03", "demo-train-04",
+    "demo-train-05", "demo-train-06", "demo-train-07"
+  ],
+  "selected_indices": [0, 3]
+}

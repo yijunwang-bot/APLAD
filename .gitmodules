@@ -4,3 +4,6 @@
 [submodule "external/transfuser"]
 	path = external/transfuser
 	url = https://github.com/autonomousvision/transfuser.git
+[submodule "external/activeft"]
+	path = external/activeft
+	url = https://github.com/yichen928/ActiveFT.git

@@ -1,6 +1,7 @@
 """Cold-start policies shared by the single-stage CLI and experiment planner."""
 from .datasets.nuscenes import training_pool
 from .strategies.activead.ego_diversity import select_initial
+from .strategies.activeft import activeft_initial
 from .strategies.random_sampling import RandomSampling
 
 
@@ -19,10 +20,11 @@ def _ego_diversity(scenes, budget, strategy, seed):
                       "command_threshold": strategy["command_threshold"]}
 
 
-INITIALIZERS = {"random": _random, "activead_ego_diversity": _ego_diversity}
+INITIALIZERS = {"random": _random, "activead_ego_diversity": _ego_diversity,
+                "activeft": activeft_initial}
 
 
-def initialize_round(manifest, strategy, budget, seed=0):
+def initialize_round(manifest, strategy, budget, seed=0, artifacts=None):
     """Return round zero in the same format consumed by any update policy."""
     name = strategy["name"]
     if name not in INITIALIZERS:
@@ -31,7 +33,16 @@ def initialize_round(manifest, strategy, budget, seed=0):
         raise ValueError("Expected a positive initial budget and an integer seed")
     pool = set(training_pool(manifest))
     eligible = [s for s in manifest["scenes"] if s["scene_token"] in pool]
-    selected, details = INITIALIZERS[name](eligible, budget, strategy, seed)
+    if budget > len(pool):
+        raise ValueError("Initial budget exceeds the eligible training pool")
+    if artifacts is None:
+        selected, details = INITIALIZERS[name](eligible, budget, strategy, seed)
+    else:
+        if not isinstance(artifacts, dict) or artifacts.get("dataset_version") != manifest["version"]:
+            raise ValueError("Cold-start artifacts must match the manifest dataset version")
+        if name in ("random", "activead_ego_diversity"):
+            raise ValueError(name + " does not consume cold-start artifacts")
+        selected, details = INITIALIZERS[name](eligible, budget, strategy, seed, artifacts)
     chosen = set(selected)
     if len(chosen) != budget or len(selected) != budget or not chosen <= pool:
         raise ValueError("Cold-start strategy did not return the requested unique eligible scenes")

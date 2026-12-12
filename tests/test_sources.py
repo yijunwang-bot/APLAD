@@ -13,7 +13,7 @@ class SourceConfigurationTests(unittest.TestCase):
         locks = json.loads((ROOT / "integrations/sources.json").read_text(encoding="utf-8"))
         modules = configparser.ConfigParser()
         modules.read(str(ROOT / ".gitmodules"), encoding="utf-8")
-        for name in ("vad", "transfuser"):
+        for name in sorted(set(locks) - {"schema_version"}):
             lock = locks[name]
             section = 'submodule "' + lock["local_directory"] + '"'
             with self.subTest(model=name):

@@ -1,5 +1,14 @@
 {
   "schema_version": 1,
+  "activeft": {
+    "repository": "https://github.com/yichen928/ActiveFT",
+    "branch": "main",
+    "commit": "0687b0090147e26eed36b29c87d3e0028156db47",
+    "local_directory": "external/activeft",
+    "github_tracking": "git_submodule",
+    "stage": "initialize",
+    "upstream_entry": "data_selection/sample_tools/ActiveFT_CIFAR.py"
+  },
   "vad": {
     "repository": "https://github.com/hustvl/VAD",
     "branch": "main",

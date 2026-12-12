@@ -4,7 +4,7 @@
 
 | 要替换什么 | 命令 | 已实现的策略文件（位于 `configs/strategies/`） |
 | --- | --- | --- |
-| 第一批样本 | `initialize` | `random.json`、`activead_ego_diversity.json` |
+| 第一批样本 | `initialize` | `random.json`、`activead_ego_diversity.json`、`activeft.json` |
 | 后续一轮样本 | `advance` | `random.json`、`activead_incremental.json` |
 
 ### 用五个候选场景跑通交接
