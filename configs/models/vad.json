@@ -1,8 +1,9 @@
 {
   "name": "vad",
   "variant": "VAD-v1",
-  "repo_commit": null,
-  "native_config": null,
+  "repo_commit": "1688c4b1c3a9e2e7873ca9700ff8058170c0e3c8",
+  "source_lock": "integrations/sources.json",
+  "native_config": "projects/configs/VAD/VAD_tiny_e2e.py",
   "pretrained_checkpoint": null,
-  "integration_status": "planned_only"
+  "integration_status": "source_only"
 }

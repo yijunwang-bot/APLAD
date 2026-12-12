@@ -2,7 +2,15 @@
 
 端到端驾驶主动学习实验框架。第一版围绕 **VAD v1 + nuScenes + 场景级随机采样**，仅实现配置校验与实验计划生成，不包含模型训练、推理、评测或依赖安装。
 
-TransFuser 官方 `2022` 分支已做源码级接入，源码放在被 Git 忽略的 `external/transfuser`，版本固定于 `integrations/sources.json`；提供独立模型配置与适配接口。它需要 CARLA 路线数据，尚未开放实验执行，详见 `integrations/TransFuser.md`。
+VAD 官方 `main` 和 TransFuser 官方 `2022` 分支已做源码级接入，分别位于 `external/vad`、`external/transfuser`，确切版本固定于 `integrations/sources.json` 和 Git 子模块。VAD 配置选择原版 VAD v1；TransFuser 需要 CARLA 路线数据，尚未开放实验执行。两份模型均未安装依赖、编译或训练，接口边界见 `integrations/`。
+
+GitHub 首次获取完整代码：
+
+```shell
+git clone --recurse-submodules https://github.com/yijunwang-bot/APLAD.git
+```
+
+已有克隆补齐源码：`git submodule update --init --recursive`。普通 clone 不自动下载子模块。external 下未注册的内容继续被忽略；服务器使用不含 `.git` 和 Markdown 的文件部署，不执行上述 Git 命令。
 
 ## 第一版可以做什么
 

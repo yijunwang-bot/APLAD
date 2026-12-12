@@ -1,5 +1,17 @@
 {
   "schema_version": 1,
+  "vad": {
+    "repository": "https://github.com/hustvl/VAD",
+    "branch": "main",
+    "commit": "1688c4b1c3a9e2e7873ca9700ff8058170c0e3c8",
+    "local_directory": "external/vad",
+    "server_directory": "/mnt/sdc/wyj/APLAD/external/vad",
+    "status": "source_only",
+    "acquisition": "git_sparse_checkout",
+    "github_tracking": "git_submodule",
+    "source_exclusions": ["assets/"],
+    "server_exclusions": ["*.md", ".git", "__pycache__"]
+  },
   "transfuser": {
     "repository": "https://github.com/autonomousvision/transfuser",
     "branch": "2022",
@@ -9,6 +21,7 @@
     "server_directory": "/mnt/sdc/wyj/APLAD/external/transfuser",
     "status": "source_only",
     "acquisition": "git_sparse_checkout",
+    "github_tracking": "git_submodule",
     "source_exclusions": ["figures/", "results/"],
     "server_exclusions": ["*.md", ".git", "__pycache__"]
   }

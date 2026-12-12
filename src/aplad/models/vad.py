@@ -4,8 +4,11 @@ from .base import ModelAdapter
 class VADAdapter(ModelAdapter):
     def requirements(self):
         return {
-            "status": "planned_only",
-            "required_inputs": ["pinned VAD commit", "native VAD config", "pretrained checkpoint",
+            "status": "source_only",
+            "source": "https://github.com/hustvl/VAD",
+            "variant": "VAD-v1",
+            "dataset_family": "nuscenes",
+            "required_inputs": ["pinned source commit from integrations/sources.json", "native VAD config", "pretrained checkpoint",
                                 "nuScenes data", "VAD infos with scene-token mapping",
                                 "isolated VAD Python executable"],
             "next_step": "Implement and verify scene-token to native infos subset export",
