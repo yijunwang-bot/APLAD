@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "dataset_version": "synthetic-demo",
+  "round": 2,
+  "labeled_ids": ["demo-train-01", "demo-train-03", "demo-train-04", "demo-train-05"],
+  "source_type": "synthetic",
+  "checkpoint_id": "toy-vaal-round-2",
+  "views": ["CAM_FRONT", "CAM_FRONT_LEFT", "CAM_FRONT_RIGHT", "CAM_BACK", "CAM_BACK_LEFT", "CAM_BACK_RIGHT"],
+  "preprocessing": {"resize": [32, 32], "interpolation": "bilinear", "mean": [0.5, 0.5, 0.5], "std": [0.5, 0.5, 0.5]},
+  "scores": {
+    "demo-train-02": {
+      "02-a": {"CAM_FRONT": 0.5, "CAM_FRONT_LEFT": 0.5, "CAM_FRONT_RIGHT": 0.5, "CAM_BACK": 0.5, "CAM_BACK_LEFT": 0.5, "CAM_BACK_RIGHT": 0.5}
+    },
+    "demo-train-06": {
+      "06-a": {"CAM_FRONT": 0.0, "CAM_FRONT_LEFT": 0.0, "CAM_FRONT_RIGHT": 0.0, "CAM_BACK": 0.2, "CAM_BACK_LEFT": 0.2, "CAM_BACK_RIGHT": 0.2},
+      "06-b": {"CAM_FRONT": 0.3, "CAM_FRONT_LEFT": 0.3, "CAM_FRONT_RIGHT": 0.3, "CAM_BACK": 0.3, "CAM_BACK_LEFT": 0.3, "CAM_BACK_RIGHT": 0.3}
+    },
+    "demo-train-07": {
+      "07-a": {"CAM_FRONT": 0.4, "CAM_FRONT_LEFT": 0.4, "CAM_FRONT_RIGHT": 0.4, "CAM_BACK": 0.4, "CAM_BACK_LEFT": 0.4, "CAM_BACK_RIGHT": 0.4}
+    }
+  }
+}

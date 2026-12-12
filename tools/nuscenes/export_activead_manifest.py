@@ -102,7 +102,7 @@ def _scene_features(scene, frames):
     duration_s = (frames[-1]["timestamp"] - frames[0]["timestamp"]) / 1e6
     features = dict(environment=lighting + weather, left_count=left_count, right_count=right_count,
                     mean_speed_mps=distance / duration_s)
-    return features, prediction_frames
+    return features, prediction_frames, [frame["token"] for frame in frames]
 
 
 def build_manifest(scene_table, vad_data, official_train_names):
@@ -129,10 +129,10 @@ def build_manifest(scene_table, vad_data, official_train_names):
     scenes = []
     for token, scene in sorted(train_scenes.items()):
         frames = grouped[token]
-        features, prediction_frames = _scene_features(scene, frames)
+        features, prediction_frames, sample_tokens = _scene_features(scene, frames)
         scenes.append(dict(scene_token=token, scene_name=scene["name"], split="train",
                            annotation_status="available", num_frames=len(frames),
-                           prediction_frames=prediction_frames, activead=features))
+                           sample_tokens=sample_tokens, prediction_frames=prediction_frames, activead=features))
     return {
         "schema_version": 1, "dataset": "nuscenes", "version": VERSION, "scenes": scenes,
         "metadata": {

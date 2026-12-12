@@ -18,6 +18,7 @@ APLAD 是端到端驾驶主动学习实验框架。可以按 nuScenes 场景做�
 | 主动学习方法 | [ActiveAD 冷启动](methods/activead/initial.md) | 场景清单、分组、取样及论文表 4 的实测对照 |
 | 主动学习方法 | [ActiveFT 冷启动](methods/activeft/initial.md) | 将官方选择器的特征行索引映射为初始场景 |
 | 主动学习方法 | [CoreSet 逐轮更新](methods/coreset/incremental.md) | 从同一轮场景特征中选出当前集合覆盖较差的场景 |
+| 主动学习方法 | [VAAL 逐轮更新](methods/vaal/incremental.md) | 汇总各相机图像的判别概率并选择下一批场景 |
 | 主动学习方法 | [ActiveAD 逐轮更新](methods/activead/incremental.md) | 三项分数、预测输入、验证边界 |
 | 架构 | [架构约定](architecture/overview.md) | 模块分工、数据交接、环境隔离 |
 | 数据集 | [nuScenes 数据说明](datasets/nuscenes.md) | 服务器数据位置、已做检查、接入前剩余工作 |
@@ -28,6 +29,7 @@ APLAD 是端到端驾驶主动学习实验框架。可以按 nuScenes 场景做�
 | 开发记录 | [VAD 接入](records/2026-12-12_vad_source.md) | 固定源码、服务器核验与 GitHub 更新 |
 | 开发记录 | [文档整理](records/2026-12-12_documentation.md) | 本次分类与使用指南核对 |
 | 开发记录 | [ActiveAD 两阶段](records/2026-12-12_activead_stages.md) | 数据基线、实测结果、运行产物位置 |
+| 开发记录 | [三种官方基线](records/2026-12-12_official_baselines.md) | 源码位置、集成边界、组合验证结果 |
 
 ## 文档目录规则
 
@@ -59,4 +61,4 @@ APLAD 自己维护的 Markdown 统一放在 docs 下，新增说明按类别归�
 git clone --recurse-submodules https://github.com/yijunwang-bot/APLAD.git
 ```
 
-已有 Git 克隆补齐子模块用 `git submodule update --init --recursive`。普通 clone 不会自动下载两份官方模型源码。服务器采用文件部署，没有 Git 仓库，不在服务器运行这些 Git 命令。
+已有 Git 克隆可在检出所需 APLAD 提交后用 `git submodule update --init --recursive` 补齐 external 中固定版本的模型和选样方法。服务器采用文件部署。

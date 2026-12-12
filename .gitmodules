@@ -10,3 +10,6 @@
 [submodule "external/coreset"]
 	path = external/coreset
 	url = https://github.com/ozansener/active_learning_coreset.git
+[submodule "external/vaal"]
+	path = external/vaal
+	url = https://github.com/sinhasam/vaal.git

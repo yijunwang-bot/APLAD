@@ -40,6 +40,7 @@ class ActiveADManifestTests(unittest.TestCase):
         scene = result["scenes"][0]
         self.assertEqual((scene["split"], scene["annotation_status"]), ("train", "available"))
         self.assertEqual(scene["num_frames"], 3)
+        self.assertEqual(scene["sample_tokens"], ["0", "1", "2"])
         self.assertEqual(scene["prediction_frames"], {"0": 2, "1": 1})
         self.assertEqual(scene["activead"]["left_count"], 2)
         self.assertEqual(scene["activead"]["right_count"], 1)

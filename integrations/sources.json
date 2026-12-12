@@ -1,5 +1,15 @@
 {
   "schema_version": 1,
+  "vaal": {
+    "repository": "https://github.com/sinhasam/vaal",
+    "branch": "master",
+    "commit": "67263f32665990a9408430a86df5b6ecd96a812d",
+    "local_directory": "external/vaal",
+    "github_tracking": "git_submodule",
+    "stage": "advance",
+    "upstream_entry": "model.py",
+    "upstream_sampling_rule": "sampler.py"
+  },
   "coreset": {
     "repository": "https://github.com/ozansener/active_learning_coreset",
     "branch": "master",

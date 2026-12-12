@@ -5,7 +5,23 @@
 | 要替换什么 | 命令 | 已实现的策略文件（位于 `configs/strategies/`） |
 | --- | --- | --- |
 | 第一批样本 | `initialize` | `random.json`、`activead_ego_diversity.json`、`activeft.json` |
-| 后续一轮样本 | `advance` | `random.json`、`activead_incremental.json`、`coreset.json` |
+| 后续一轮样本 | `advance` | `random.json`、`activead_incremental.json`、`coreset.json`、`coreset_gurobi.json`、`vaal.json` |
+
+### 三种方法怎样接在一起
+
+下面是一组接口验证。ActiveFT 接收手写的官方格式索引，CoreSet 对手算特征执行贪心选样，VAAL 接收手写的图像判别概率。每条命令读取同一个场景清单，把上一轮输出交给下一轮。
+
+```powershell
+Set-Location D:/projects/APLAD
+$env:PYTHONPATH = "$PWD/src"
+$out = "D:/projects/L4_E2E/wyj/APLAD/runtime/results/baselines_$(Get-Date -Format yyyyMMdd_HHmmss_fff)"
+$pool = "examples/nuscenes_scene_manifest.json"
+python -B -m aplad initialize --manifest $pool --strategy configs/strategies/activeft.json --artifacts examples/activeft/synthetic_selection.json --seed 42 --budget 2 --output "$out/round_000.json"
+python -B -m aplad advance --manifest $pool --strategy configs/strategies/coreset.json --artifacts examples/coreset/synthetic_embeddings.json --previous "$out/round_000.json" --budget 2 --output "$out/round_001.json"
+python -B -m aplad advance --manifest $pool --strategy configs/strategies/vaal.json --artifacts examples/vaal/synthetic_scores.json --previous "$out/round_001.json" --budget 1 --output "$out/round_002.json"
+```
+
+要比较自己的逐轮更新方法和 CoreSet，让两条命令都读取同一份 `round_000.json`，分别传入各自的策略和本轮输入，保存成两个文件。比较两种冷启动时，替换第一条命令的策略；后续依赖模型的特征或分数也要针对各自选出的初始集准备。真实实验的输入格式见 [ActiveFT](../methods/activeft/initial.md)、[CoreSet](../methods/coreset/incremental.md) 和 [VAAL](../methods/vaal/incremental.md)。
 
 ### 用五个候选场景跑通交接
 

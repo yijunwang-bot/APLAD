@@ -6,6 +6,7 @@ from .strategies.coreset import coreset_update
 from .strategies.coreset_solution import coreset_solution_update
 from .strategies.random_sampling import RandomSampling
 from .strategies.round_inputs import scene_ids as _ids, validate_artifact
+from .strategies.vaal import vaal_update
 
 
 def _check_options(strategy, allowed):
@@ -79,7 +80,8 @@ def _activead_update(strategy, manifest, round_index, labeled, remaining, budget
 
 
 UPDATE_STRATEGIES = {"random": _random_update, "activead_incremental": _activead_update,
-                     "coreset": coreset_update, "coreset_gurobi": coreset_solution_update}
+                     "coreset": coreset_update, "coreset_gurobi": coreset_solution_update,
+                     "vaal": vaal_update}
 
 
 def advance_round(manifest, previous, strategy, budget, artifacts=None, seed=0):
