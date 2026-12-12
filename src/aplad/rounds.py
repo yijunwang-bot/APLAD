@@ -2,16 +2,10 @@
 
 from .datasets.nuscenes import training_pool
 from .strategies.activead.incremental import rank_scenes
+from .strategies.coreset import coreset_update
+from .strategies.coreset_solution import coreset_solution_update
 from .strategies.random_sampling import RandomSampling
-
-
-def _ids(value, field):
-    if not isinstance(value, list) or any(not isinstance(i, str) or not i.strip() for i in value):
-        raise ValueError("{} must be a JSON array of nonempty scene IDs".format(field))
-    ids = set(value)
-    if len(ids) != len(value):
-        raise ValueError("{} contains duplicate scene IDs".format(field))
-    return ids
+from .strategies.round_inputs import scene_ids as _ids, validate_artifact
 
 
 def _check_options(strategy, allowed):
@@ -66,22 +60,7 @@ def _activead_update(strategy, manifest, round_index, labeled, remaining, budget
                               "distance_threshold_m"})
     if strategy.get("requires_model_artifacts", True) is not True:
         raise ValueError("ActiveAD incremental updates require prediction artifacts")
-    required = {"schema_version", "dataset_version", "round", "labeled_ids", "checkpoint_id",
-                "source_type", "predictions"}
-    if not isinstance(artifacts, dict) or set(artifacts) != required:
-        raise ValueError("ActiveAD artifacts must contain exactly: " + ", ".join(sorted(required)))
-    if type(artifacts["schema_version"]) is not int or artifacts["schema_version"] != 1:
-        raise ValueError("Unsupported prediction artifact schema_version (expected 1)")
-    if artifacts["dataset_version"] != manifest["version"]:
-        raise ValueError("Prediction artifacts do not match the manifest dataset version")
-    if type(artifacts["round"]) is not int or artifacts["round"] != round_index:
-        raise ValueError("Prediction artifacts belong to a different round")
-    if _ids(artifacts["labeled_ids"], "artifact labeled_ids") != labeled:
-        raise ValueError("Prediction artifacts do not match the previous labeled_ids")
-    if not isinstance(artifacts["checkpoint_id"], str) or not artifacts["checkpoint_id"].strip():
-        raise ValueError("Prediction artifacts require a nonempty checkpoint_id")
-    if artifacts["source_type"] not in ("synthetic", "model_inference"):
-        raise ValueError("Prediction source_type must be synthetic or model_inference")
+    provenance = validate_artifact(artifacts, manifest, round_index, labeled, {"predictions"})
     predictions = artifacts["predictions"]
     if not isinstance(predictions, dict) or set(predictions) != remaining:
         raise ValueError("Predictions must cover exactly the remaining scene pool")
@@ -96,12 +75,11 @@ def _activead_update(strategy, manifest, round_index, labeled, remaining, budget
     }
     ranking = rank_scenes(predictions, **parameters)
     selected = [row["scene_token"] for row in ranking[:budget]]
-    provenance = {key: artifacts[key] for key in sorted(required - {"predictions", "labeled_ids"})}
-    provenance["labeled_ids"] = sorted(labeled)
     return selected, dict(artifact_provenance=provenance, scoring_parameters=parameters, ranking=ranking)
 
 
-UPDATE_STRATEGIES = {"random": _random_update, "activead_incremental": _activead_update}
+UPDATE_STRATEGIES = {"random": _random_update, "activead_incremental": _activead_update,
+                     "coreset": coreset_update, "coreset_gurobi": coreset_solution_update}
 
 
 def advance_round(manifest, previous, strategy, budget, artifacts=None, seed=0):

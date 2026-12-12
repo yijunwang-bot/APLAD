@@ -7,3 +7,6 @@
 [submodule "external/activeft"]
 	path = external/activeft
 	url = https://github.com/yichen928/ActiveFT.git
+[submodule "external/coreset"]
+	path = external/coreset
+	url = https://github.com/ozansener/active_learning_coreset.git

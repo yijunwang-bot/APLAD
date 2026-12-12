@@ -17,6 +17,7 @@ APLAD 是端到端驾驶主动学习实验框架。可以按 nuScenes 场景做�
 | 使用指南 | [组合冷启动和逐轮更新](usage/05_combine_selection_stages.md) | 跑通两种交叉组合，替换自己的方法 |
 | 主动学习方法 | [ActiveAD 冷启动](methods/activead/initial.md) | 场景清单、分组、取样及论文表 4 的实测对照 |
 | 主动学习方法 | [ActiveFT 冷启动](methods/activeft/initial.md) | 将官方选择器的特征行索引映射为初始场景 |
+| 主动学习方法 | [CoreSet 逐轮更新](methods/coreset/incremental.md) | 从同一轮场景特征中选出当前集合覆盖较差的场景 |
 | 主动学习方法 | [ActiveAD 逐轮更新](methods/activead/incremental.md) | 三项分数、预测输入、验证边界 |
 | 架构 | [架构约定](architecture/overview.md) | 模块分工、数据交接、环境隔离 |
 | 数据集 | [nuScenes 数据说明](datasets/nuscenes.md) | 服务器数据位置、已做检查、接入前剩余工作 |

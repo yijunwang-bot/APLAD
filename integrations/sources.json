@@ -1,5 +1,15 @@
 {
   "schema_version": 1,
+  "coreset": {
+    "repository": "https://github.com/ozansener/active_learning_coreset",
+    "branch": "master",
+    "commit": "5b9d49197138671ccccce5fe2346a562866068cd",
+    "local_directory": "external/coreset",
+    "github_tracking": "git_submodule",
+    "stage": "advance",
+    "author_solver": "coreset/full_solver_gurobi.py",
+    "aplad_solver": "kcenter_greedy"
+  },
   "activeft": {
     "repository": "https://github.com/yichen928/ActiveFT",
     "branch": "main",

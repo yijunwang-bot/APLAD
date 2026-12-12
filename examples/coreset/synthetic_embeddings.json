@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "dataset_version": "synthetic-demo",
+  "round": 1,
+  "labeled_ids": ["demo-train-01", "demo-train-04"],
+  "checkpoint_id": "hand-calculated-coreset-fixture",
+  "source_type": "synthetic",
+  "aggregation": "One hand-written scalar feature per demo scene",
+  "scene_embeddings": {
+    "demo-train-01": [0],
+    "demo-train-02": [9],
+    "demo-train-03": [5],
+    "demo-train-04": [10],
+    "demo-train-05": [22],
+    "demo-train-06": [20],
+    "demo-train-07": [11]
+  }
+}

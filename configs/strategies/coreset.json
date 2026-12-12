@@ -1,0 +1,5 @@
+{
+  "name": "coreset",
+  "solver": "kcenter_greedy",
+  "metric": "euclidean"
+}
