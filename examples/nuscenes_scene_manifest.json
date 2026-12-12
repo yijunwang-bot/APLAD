@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "dataset": "nuscenes",
+  "version": "synthetic-demo",
+  "scenes": [
+    {"scene_token": "demo-train-01", "split": "train", "annotation_status": "available"},
+    {"scene_token": "demo-train-02", "split": "train", "annotation_status": "available"},
+    {"scene_token": "demo-train-03", "split": "train", "annotation_status": "available"},
+    {"scene_token": "demo-train-04", "split": "train", "annotation_status": "available"},
+    {"scene_token": "demo-train-05", "split": "train", "annotation_status": "available"},
+    {"scene_token": "demo-train-06", "split": "train", "annotation_status": "available"},
+    {"scene_token": "demo-train-07", "split": "train", "annotation_status": "available"},
+    {"scene_token": "demo-val-01", "split": "val", "annotation_status": "available"},
+    {"scene_token": "demo-test-01", "split": "test", "annotation_status": "unavailable"}
+  ]
+}

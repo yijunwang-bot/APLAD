@@ -1,0 +1,5 @@
+{
+  "name": "random",
+  "requires_model_artifacts": false,
+  "exhaustion_policy": "error"
+}

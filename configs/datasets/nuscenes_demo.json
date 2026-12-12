@@ -1,0 +1,7 @@
+{
+  "name": "nuscenes",
+  "version": "synthetic-demo",
+  "selection_unit": "scene",
+  "annotation_mode": "offline_simulation",
+  "native_infos": null
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+configs/machines/*.local.json
+*.pth
+*.pt
+*.pkl
+*.npy
+*.npz
+data/
+runs/
+external/

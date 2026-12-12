@@ -1,0 +1,8 @@
+{
+  "name": "vad",
+  "variant": "VAD-v1",
+  "repo_commit": null,
+  "native_config": null,
+  "pretrained_checkpoint": null,
+  "integration_status": "planned_only"
+}

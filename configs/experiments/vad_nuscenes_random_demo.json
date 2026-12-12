@@ -1,0 +1,16 @@
+{
+  "name": "vad_nuscenes_random_demo",
+  "model": "../models/vad.json",
+  "dataset": "../datasets/nuscenes_demo.json",
+  "strategy": "../strategies/random.json",
+  "machine": "../machines/local.json",
+  "seed": 42,
+  "active_learning": {
+    "initial_budget": 2,
+    "budget_per_round": 2,
+    "acquisition_rounds": 2
+  },
+  "training": {
+    "initialization": "same_pretrained_checkpoint"
+  }
+}
