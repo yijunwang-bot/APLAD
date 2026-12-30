@@ -2,8 +2,8 @@ import copy
 import unittest
 from unittest.mock import patch
 
-from aplad.rounds import UPDATE_STRATEGIES, advance_round
-from aplad.strategies.random_sampling import RandomSampling
+from framework.rounds import UPDATE_STRATEGIES, advance_round
+from baselines.random_sampling import RandomSampling
 
 
 class RoundUpdateTests(unittest.TestCase):

@@ -2,7 +2,7 @@
 
 使用官方 https://github.com/autonomousvision/transfuser 的 `2022` 分支，对应 PAMI 2023 版本；不是 CVPR 2021 分支，也不是 carla_garage/TransFuser++。确切提交固定在项目根目录的 integrations/sources.json。
 
-本地源码为 D:/projects/APLAD/external/transfuser，通过 Git 子模块记录上游提交，不直接复制进 APLAD 的版本历史。服务器为 /mnt/sdc/wyj/APLAD/external/transfuser，仅部署文件，不在服务器初始化或操作 Git。
+本地源码为 D:/projects/APLAD/external/models/transfuser，通过 Git 子模块记录上游提交，不直接复制进 APLAD 的版本历史。服务器为 /mnt/sdc/wyj/APLAD/external/transfuser，仅部署文件，不在服务器初始化或操作 Git。
 
 external 下未注册的内容仍被忽略。首次获取两份模型源码使用 `git clone --recurse-submodules`，已有克隆使用 `git submodule update --init --recursive`。本地略去 figures、results 展示/结果目录；模型、训练、评测和场景源码保持上游版本。
 

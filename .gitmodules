@@ -1,15 +1,15 @@
-[submodule "external/vad"]
-	path = external/vad
+[submodule "external/models/vad"]
+	path = external/models/vad
 	url = https://github.com/hustvl/VAD.git
-[submodule "external/transfuser"]
-	path = external/transfuser
+[submodule "external/models/transfuser"]
+	path = external/models/transfuser
 	url = https://github.com/autonomousvision/transfuser.git
-[submodule "external/activeft"]
-	path = external/activeft
+[submodule "external/baselines/activeft"]
+	path = external/baselines/activeft
 	url = https://github.com/yichen928/ActiveFT.git
-[submodule "external/coreset"]
-	path = external/coreset
+[submodule "external/baselines/coreset"]
+	path = external/baselines/coreset
 	url = https://github.com/ozansener/active_learning_coreset.git
-[submodule "external/vaal"]
-	path = external/vaal
+[submodule "external/baselines/vaal"]
+	path = external/baselines/vaal
 	url = https://github.com/sinhasam/vaal.git

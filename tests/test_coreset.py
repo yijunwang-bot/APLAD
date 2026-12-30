@@ -1,9 +1,9 @@
 import unittest
 from pathlib import Path
 
-from aplad.config import read_json
-from aplad.datasets.nuscenes import load_manifest, training_pool
-from aplad.strategies.coreset import coreset_update
+from framework.config import read_json
+from framework.datasets.nuscenes import load_manifest, training_pool
+from baselines.coreset import coreset_update
 
 
 ROOT = Path(__file__).resolve().parents[1]

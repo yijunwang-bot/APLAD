@@ -2,7 +2,7 @@
 
 外部来源：https://github.com/hustvl/VAD ，本版目标为原版 VAD v1，不默认使用 VADv2。
 
-官方源码已固定为 `1688c4b1c3a9e2e7873ca9700ff8058170c0e3c8`，本地 `external/vad`，服务器 `/mnt/sdc/wyj/APLAD/external/vad`。GitHub 通过子模块记录源码位置与版本；首次克隆使用 `git clone --recurse-submodules`，已有克隆使用 `git submodule update --init --recursive`。子模块不自动追随 main 更新，以父仓库记录的提交为准。
+官方源码已固定为 `1688c4b1c3a9e2e7873ca9700ff8058170c0e3c8`，本地 `external/models/vad`，服务器 `/mnt/sdc/wyj/APLAD/external/vad`。GitHub 通过子模块记录源码位置与版本；首次克隆使用 `git clone --recurse-submodules`，已有克隆使用 `git submodule update --init --recursive`。子模块不自动追随 main 更新，以父仓库记录的提交为准。
 
 配置默认指向现存的 `projects/configs/VAD/VAD_tiny_e2e.py`，仅为未来接入确定入口，并非本次执行训练。官方仓库同时包含 VADv2 文件，不代表 APLAD 已切换到 VADv2。本地稀疏检出只略去展示素材 assets；服务器额外排除所有 Markdown、Git 元数据与缓存，保留 LICENSE 和实际源码。
 

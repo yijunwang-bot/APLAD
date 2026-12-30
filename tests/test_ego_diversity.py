@@ -1,6 +1,6 @@
 import unittest
 
-from aplad.strategies.activead import select_initial
+from baselines.activead import select_initial
 
 
 def scene(token, env="DS", left=0, right=0, speed=0):

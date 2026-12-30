@@ -1,10 +1,10 @@
 import unittest
 from pathlib import Path
 
-from aplad.config import read_json
-from aplad.datasets.nuscenes import load_manifest, training_pool
-from aplad.initialization import initialize_round
-from aplad.rounds import advance_round
+from framework.config import read_json
+from framework.datasets.nuscenes import load_manifest, training_pool
+from framework.initialization import initialize_round
+from framework.rounds import advance_round
 
 
 ROOT = Path(__file__).resolve().parents[1]

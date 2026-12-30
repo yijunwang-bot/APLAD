@@ -1,5 +1,5 @@
 import unittest
-from aplad.models import MODELS
+from framework.models import MODELS
 
 
 class ModelBoundaryTests(unittest.TestCase):

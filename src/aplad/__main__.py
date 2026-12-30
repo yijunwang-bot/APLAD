@@ -1,3 +1,3 @@
-from .cli import main
+from framework.cli import main
 
 main()

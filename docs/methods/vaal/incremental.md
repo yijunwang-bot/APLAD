@@ -2,7 +2,7 @@
 
 VAAL 用两个小网络估计一张图片和当前已标注数据有多相似。第一个网络叫变分自编码器（VAE），它把图片压缩为一组数字。第二个网络叫判别器，它接收这组数字的均值向量 `mu`，输出一个介于 0 和 1 之间的分数 `p_labeled`。训练判别器时，已标注样本的目标是 1，未标注样本的目标是 0。选样时优先考虑分数**低**的样本。作者的实现对图片选样。[论文](https://openaccess.thecvf.com/content_ICCV_2019/papers/Sinha_Variational_Adversarial_Active_Learning_ICCV_2019_paper.pdf) · [判别器训练](https://github.com/sinhasam/vaal/blob/67263f32665990a9408430a86df5b6ecd96a812d/solver.py#L120-L131) · [作者选样代码](https://github.com/sinhasam/vaal/blob/67263f32665990a9408430a86df5b6ecd96a812d/sampler.py#L17-L30)
 
-在 APLAD 中，一次送去标注的是一个完整场景。我们约定先对**同一关键帧的各相机分数**取算术平均，再对**同一场景内各关键帧**取算术平均。按场景均分从小到大排序，同分按场景 token 字典序排列。这个聚合规则是 APLAD 对多相机场景的适配。[策略实现](../../../src/aplad/strategies/vaal.py)
+在 APLAD 中，一次送去标注的是一个完整场景。我们约定先对**同一关键帧的各相机分数**取算术平均，再对**同一场景内各关键帧**取算术平均。按场景均分从小到大排序，同分按场景 token 字典序排列。这个聚合规则是 APLAD 对多相机场景的适配。[策略实现](../../../src/baselines/vaal.py)
 
 ## 从手算结果跑通一轮
 

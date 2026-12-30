@@ -1,8 +1,8 @@
 import unittest
 from pathlib import Path
 
-from aplad.config import load_experiment
-from aplad.runner import make_plan
+from framework.config import load_experiment
+from framework.runner import make_plan
 
 
 ROOT = Path(__file__).resolve().parents[1]

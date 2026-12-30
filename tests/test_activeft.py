@@ -4,9 +4,9 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from aplad.config import read_json
-from aplad.datasets.nuscenes import load_manifest, training_pool
-from aplad.strategies.activeft import activeft_initial
+from framework.config import read_json
+from framework.datasets.nuscenes import load_manifest, training_pool
+from baselines.activeft import activeft_initial
 
 
 ROOT = Path(__file__).resolve().parents[1]

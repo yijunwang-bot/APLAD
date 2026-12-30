@@ -24,9 +24,9 @@ ActiveAD 论文的 CoreSet 对照使用 VAD 轨迹规划头之前的特征。可
 
 ## 对应的上游版本
 
-作者源码保存在 `external/coreset/`。其 `coreset/full_solver_gurobi.py` 包含 Gurobi 整数规划实验，使用固定的样本数、预算与输入文件名。仓库中另一个 `forward_greedy_facility.py` 优化最近距离的总和。作者为单独使用 k-center 贪心的读者提供了另一份参考实现。[固定的作者仓库](https://github.com/ozansener/active_learning_coreset/tree/5b9d49197138671ccccce5fe2346a562866068cd) · [作者列出的贪心参考](https://github.com/google/active-learning/blob/master/sampling_methods/kcenter_greedy.py)
+作者源码保存在 `external/baselines/coreset/`。其 `coreset/full_solver_gurobi.py` 包含 Gurobi 整数规划实验，使用固定的样本数、预算与输入文件名。仓库中另一个 `forward_greedy_facility.py` 优化最近距离的总和。作者为单独使用 k-center 贪心的读者提供了另一份参考实现。[固定的作者仓库](https://github.com/ozansener/active_learning_coreset/tree/5b9d49197138671ccccce5fe2346a562866068cd) · [作者列出的贪心参考](https://github.com/google/active-learning/blob/master/sampling_methods/kcenter_greedy.py)
 
-APLAD 的 `solver=kcenter_greedy` 是对论文贪心步骤的标准库实现，用欧氏距离，距离并列时选 token 字典序最小的场景。每次选中后更新剩余场景到最近中心的距离。输出保存求解器名称、距离度量和选取过程，方便在论文实验中区分贪心方案和上游整数规划实验。[APLAD 策略代码](../../../src/aplad/strategies/coreset.py)
+APLAD 的 `solver=kcenter_greedy` 是对论文贪心步骤的标准库实现，用欧氏距离，距离并列时选 token 字典序最小的场景。每次选中后更新剩余场景到最近中心的距离。输出保存求解器名称、距离度量和选取过程，方便在论文实验中区分贪心方案和上游整数规划实验。[APLAD 策略代码](../../../src/baselines/coreset.py)
 
 ### 已有作者 Gurobi 求解结果时
 

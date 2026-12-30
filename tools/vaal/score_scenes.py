@@ -6,10 +6,10 @@ import json
 from pathlib import Path
 import re
 
-from aplad.config import read_json
-from aplad.datasets.nuscenes import load_manifest, training_pool
-from aplad.strategies.round_inputs import scene_ids, validate_artifact
-from aplad.strategies.vaal import check_preprocessing, check_views, frame_rows, vaal_update
+from framework.config import read_json
+from framework.datasets.nuscenes import load_manifest, training_pool
+from framework.strategies.round_inputs import scene_ids, validate_artifact
+from baselines.vaal import check_preprocessing, check_views, frame_rows, vaal_update
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -37,9 +37,9 @@ def load_predictor(meta, vae_path, discriminator_path, device):
     import torch
     from PIL import Image
 
-    source = ROOT / "external/vaal/model.py"
+    source = ROOT / "external/baselines/vaal/model.py"
     if hashlib.sha256(source.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != MODEL_SHA256:
-        raise ValueError("external/vaal/model.py differs from the pinned upstream source")
+        raise ValueError("external/baselines/vaal/model.py differs from the pinned upstream source")
     spec = importlib.util.spec_from_file_location("aplad_upstream_vaal_model", source)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

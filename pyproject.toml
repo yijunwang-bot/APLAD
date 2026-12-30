@@ -10,7 +10,7 @@ requires-python = ">=3.8"
 dependencies = []
 
 [project.scripts]
-aplad = "aplad.cli:main"
+aplad = "framework.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

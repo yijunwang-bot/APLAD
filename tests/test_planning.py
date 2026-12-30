@@ -2,10 +2,10 @@ import copy
 import unittest
 from pathlib import Path
 
-from aplad.config import load_experiment
-from aplad.datasets.nuscenes import load_manifest
-from aplad.runner import make_plan
-from aplad.strategies.random_sampling import RandomSampling
+from framework.config import load_experiment
+from framework.datasets.nuscenes import load_manifest
+from framework.runner import make_plan
+from baselines.random_sampling import RandomSampling
 
 ROOT = Path(__file__).resolve().parents[1]
 

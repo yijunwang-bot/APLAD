@@ -1,16 +1,18 @@
 # APLAD 架构与扩展约定
 
-参考 Evo-Sim 的组织原则：外部源码隔离、模型适配、阶段职责分离、配置组合和版本化运行产物。APLAD 目前只实现实验计划，不引入 Evo-Sim 本体或其依赖，不复制其业务实现。
+先读[项目目录与代码导览](project_map.md)。APLAD 独立编排实验。通用 runner 只生成计划，真实模型的专项训练和评估入口在 tools 下，不由 runner 启动。
 
 ## 分层与当前实现
 
 | 职责 | APLAD 入口 | 当前范围 |
 | --- | --- | --- |
-| 外部模型源码 | external/vad、external/transfuser | Git 子模块固定提交；上游保持原样 |
-| 模型适配 | src/aplad/models | 接口、环境和数据要求；训练等执行接口未接通 |
-| 数据契约 | src/aplad/datasets | nuScenes 场景清单、划分与可选池 |
-| 获取数据的方法 | src/aplad/strategies | 随机采样、Ego-Diversity 冷启动、按 DE/SC/AU 场景分数逐轮更新 |
-| 实验编排 | src/aplad/runner.py | 各轮数据计划与记录；不执行模型 |
+| 外部模型源码 | external/models/vad、external/models/transfuser | Git 子模块固定提交；上游保持原样 |
+| 模型适配 | src/framework/models | 接口、环境和数据要求；训练等执行接口未接通 |
+| 数据契约 | src/framework/datasets | nuScenes 场景清单、划分与可选池 |
+| 获取数据的方法 | src/baselines | 随机采样、Ego-Diversity 冷启动、按 DE/SC/AU 场景分数逐轮更新 |
+| 论文方法 | src/aplad | NAVSIM 初始选样、部分标注打分、分配、权限和诊断 |
+| 专项实验 | tools | 模型相关的训练、评估与验收；按实验单独部署 |
+| 实验编排 | src/framework/runner.py | 各轮数据计划与记录；不执行模型 |
 | 配置组合 | configs | model × dataset × strategy × machine + 实验轮数和预算 |
 | 运行产物 | wyj/APLAD/runtime | 配置快照、数据清单、源版本、各轮选样结果 |
 

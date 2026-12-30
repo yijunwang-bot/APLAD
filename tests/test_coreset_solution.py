@@ -1,8 +1,8 @@
 import unittest
 from pathlib import Path
 
-from aplad.config import read_json
-from aplad.strategies.coreset_solution import coreset_solution_update
+from framework.config import read_json
+from baselines.coreset_solution import coreset_solution_update
 
 
 ROOT = Path(__file__).resolve().parents[1]

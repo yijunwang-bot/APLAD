@@ -83,7 +83,7 @@ Get-Content "$output/summary.json"
 先通过你已配置的 SSH 连接服务器，再在服务器终端执行。无需进入模型容器，也无需激活模型 Conda 环境。
 
 ```bash
-cd /mnt/sdc/wyj/APLAD
+cd /mnt/sdc/wyj/APLAD/releases/layout_20261230
 python3 --version
 export PYTHONPATH="$PWD/src"
 export PYTHONDONTWRITEBYTECODE=1

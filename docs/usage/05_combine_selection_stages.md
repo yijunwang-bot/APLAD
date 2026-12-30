@@ -55,8 +55,8 @@ python -B -m aplad advance --manifest $pool --previous "$out/round_000.json" --s
 
 | 你的方法负责 | 加在哪 | 需要实现什么 |
 | --- | --- | --- |
-| 冷启动 | 在 `src/aplad/strategies/` 下放自己的算法，在 `src/aplad/initialization.py` 的 `INITIALIZERS` 登记 | 输入合格的训练场景、预算、策略配置、种子，返回新增 ID 和本方法的统计 |
-| 逐轮更新 | 在同一策略目录下放自己的算法，在 `src/aplad/rounds.py` 的 `UPDATE_STRATEGIES` 登记 | 从当前剩余池里选本轮新增 ID，并返回可检查的结果，例如每个候选场景的分数 |
+| 冷启动 | 在 `src/baselines/` 下放自己的算法，在 `src/framework/initialization.py` 的 `INITIALIZERS` 登记 | 输入合格的训练场景、预算、策略配置、种子，返回新增 ID 和本方法的统计 |
+| 逐轮更新 | 在同一策略目录下放自己的算法，在 `src/framework/rounds.py` 的 `UPDATE_STRATEGIES` 登记 | 从当前剩余池里选本轮新增 ID，并返回可检查的结果，例如每个候选场景的分数 |
 
 为新方法增加一份策略 JSON，`name` 与相应登记表里的名称一致。实验命令一次替换一份 `--strategy`。用独立实现生成第一轮时，输出 JSON 只需给出从 0 开始的 `round`、无重复的 `labeled_ids` 和 `pool_ids`。后两者必须无交集且合起来等于清单中可选的训练场景，建议同时记录 `dataset_version`。后续更新直接读取这份文件。
 

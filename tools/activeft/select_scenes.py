@@ -8,9 +8,9 @@ import random
 import sys
 from types import SimpleNamespace
 
-from aplad.config import read_json
-from aplad.datasets.nuscenes import load_manifest, training_pool
-from aplad.strategies.activeft import activeft_initial
+from framework.config import read_json
+from framework.datasets.nuscenes import load_manifest, training_pool
+from baselines.activeft import activeft_initial
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,7 +23,7 @@ SOURCE_FILES = {
 
 def official_select(rows, budget, seed):
     """Invoke upstream optimize_dist with the defaults from its CIFAR entry point."""
-    scripts = ROOT / "external/activeft/data_selection/sample_tools"
+    scripts = ROOT / "external/baselines/activeft/data_selection/sample_tools"
     for filename, expected in SOURCE_FILES.items():
         content = (scripts / filename).read_bytes().replace(b"\r\n", b"\n")
         if hashlib.sha256(content).hexdigest() != expected:

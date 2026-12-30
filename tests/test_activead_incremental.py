@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from aplad.strategies.activead.incremental import rank_scenes
+from baselines.activead.incremental import rank_scenes
 
 
 def frame(error=0, agents=()):

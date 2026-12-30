@@ -5,8 +5,8 @@ from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
 
-from aplad.config import read_json
-from aplad.strategies.vaal import vaal_update
+from framework.config import read_json
+from baselines.vaal import vaal_update
 
 
 ROOT = Path(__file__).resolve().parents[1]

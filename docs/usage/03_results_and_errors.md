@@ -59,7 +59,7 @@
 | Only the VAD / nuScenes combination ... | 当前只开放 VAD/nuScenes 计划；不能只改模型名称就运行其他模型 |
 | 输出目录已存在 / File exists / WinError 183 | plan 禁止覆盖已有实验，换一个新输出路径 |
 | NotImplementedError | 调用了尚未接通的模型接口，不是需要反复重装依赖 |
-| external/vad 或 external/transfuser 为空 | Git 克隆未初始化子模块；本地 Git 克隆运行 submodule update。服务器由文件同步补齐 |
+| external/models/vad 或 external/models/transfuser 为空 | Git 克隆未初始化子模块；本地 Git 克隆运行 submodule update。服务器由文件同步补齐 |
 
 当前写结果流程不是完整事务：若运行中断，可能留下部分文件。不要将部分输出当成完成实验；检查 summary 和命令退出状态，使用新的结果目录重跑。自动断点恢复尚未实现。
 

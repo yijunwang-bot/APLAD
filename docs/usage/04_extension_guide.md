@@ -6,7 +6,7 @@
 
 要单独替换冷启动或逐轮更新，先读[两阶段组合指南](05_combine_selection_stages.md)。以下接口仍用于原有随机实验计划。
 
-目前接口位于 `src/aplad/strategies/base.py`：
+目前接口位于 `src/framework/strategies/base.py`：
 
 ```python
 select(pool_ids, labeled_ids, budget, seed, artifacts=None)
@@ -14,13 +14,13 @@ select(pool_ids, labeled_ids, budget, seed, artifacts=None)
 
 输入分别为候选清单、已选清单、本轮预算、种子、可选的模型产物。返回不重复的新增 ID。
 
-开发步骤：实现新类 → 加入 strategies/__init__.py 的注册表 → 新建方法 JSON → 更新 config.py 的支持检查 → 检查预算、去重和可复现性。
+开发步骤：实现新类 → 加入 `src/framework/runner.py` 的 `STRATEGIES` 注册表 → 新建方法 JSON → 更新 config.py 的支持检查 → 检查预算、去重和可复现性。
 
 不确定性或多样性方法需要先定义 artifacts 的格式及其来源。runner.make_plan 当前提前生成全部随机轮次，没有逐轮调用模型；因此不能只新增一个评分函数就声称模型驱动的主动学习闭环已经接通。
 
 ## 2. 增加模型
 
-接口位于 `src/aplad/models/base.py`，包括：
+接口位于 `src/framework/models/base.py`，包括：
 
 - requirements：说明环境、数据和能力要求。
 - export_training_subset：将已选 ID 转成模型能读取的原生标注子集。
@@ -45,7 +45,7 @@ TransFuser 官方 2022 实现依赖 CARLA 路线数据，与 nuScenes 场景不�
 | 内容 | 位置 |
 | --- | --- |
 | 官方模型 | external 下的固定版本子模块，默认不直接修改 |
-| 适配实现 | src/aplad/models |
+| 适配实现 | src/framework/models |
 | 配置 | configs，按 model/dataset/strategy/machine/experiment 分开 |
 | 源版本锁 | integrations/sources.json |
 | 新增使用说明 | docs/usage |
