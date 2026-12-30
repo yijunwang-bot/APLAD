@@ -31,6 +31,8 @@ bash tools/vad_partial/launch.sh 5 /data7/miaomingze/aplad_run_check_20261230 ch
 bash tools/vad_partial/launch.sh 11 /data3/miaomingze/aplad_run_check_20261230 check
 ```
 
+5、11 号的 `launch.sh` 在 Python 启动时过滤共享环境注入的 Evo-Sim 和 HipAD 路径，并在任务开始前检查父子进程。两机 `check` 均已验证 `evo_core` 不可见、VAD 插件来自本次部署、训练和评估模块能导入。未启动训练。不要绕过入口直接运行脚本，也不要修改共享环境的 .pth 文件。详见[实验启动约定](aplad-experiments/SKILL.md)。
+
 正式运行要另建 `aplad_run_<实验名>`，放在本机 `/data7/miaomingze`（5 号）或 `/data3/miaomingze`（11 号）下。不要在上面的检查目录启动训练。VAD 入口会进入运行目录，使用绝对路径调用源码，并限制 CPU 为 0–9。准备独立的 `inputs/`、`data/nuscenes/`、`logs/`、`checks/`，按协议提供权重和索引。只读数据可链接，不要把可写输出指向旧实验。SGMW 新实验也要另设 RUN_ROOT。
 
 - 新版权限检查：`bash tools/vad_partial/launch.sh 11 "$RUN_ROOT" preflight --request "$RUN_ROOT/request.json"`。只验证输入、M0 和断点协议，不训练。

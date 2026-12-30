@@ -6,4 +6,4 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent
 PROJECT = SCRIPTS.parents[1]
 VAD = PROJECT / "external/models/vad"
-PYTHONPATH = os.pathsep.join(map(str, (SCRIPTS, PROJECT / "src", PROJECT, VAD)))
+PYTHONPATH = os.pathsep.join(map(str, (SCRIPTS / "isolation", SCRIPTS, PROJECT / "src", PROJECT, VAD)))

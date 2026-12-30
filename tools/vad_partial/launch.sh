@@ -16,17 +16,14 @@ shift 3
 [[ "$run" != "$parent/vad_tiny_trainval_partial_50ep_20261213" ]] || { echo "Historical run: use a new directory" >&2; exit 2; }
 source /root/miniconda3/etc/profile.d/conda.sh
 conda activate /root/miniconda3/envs/runtime-hipad-env
-export PYTHONPATH="$here:$project/src:$project:$project/external/models/vad" PYTHONNOUSERSITE=1
+export PYTHONPATH="$here/isolation:$here:$project/src:$project:$project/external/models/vad" PYTHONNOUSERSITE=1
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=""
 cd "$run"
 py=("$CONDA_PREFIX/bin/python" -B -u)
 if [[ "$stage" == check ]]; then
-    exec taskset -c 0-9 "${py[@]}" -c 'import experiment, gpu_check, prepare, partial_v2_start, paths, sys
-from mmcv import Config
-cfg = Config.fromfile(str(paths.VAD / "projects/configs/VAD/VAD_tiny_e2e.py"))
-print(sys.executable, paths.VAD, gpu_check.eligible(), cfg.model.type)
-print("VAD_CHECK_OK: no training")'
+    exec taskset -c 0-9 "${py[@]}" "$here/check_isolation.py" --full
 fi
+taskset -c 0-9 "${py[@]}" "$here/check_isolation.py"
 case "$stage" in
     preflight) script=partial_v2_start.py ;;
     job) script=launch.py ;;
