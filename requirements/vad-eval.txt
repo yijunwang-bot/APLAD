@@ -1,0 +1,3 @@
+# Node 5 map evaluation. Node 11 may use the separate eval_deps directory.
+-r vad.txt
+similaritymeasures==1.4.0
